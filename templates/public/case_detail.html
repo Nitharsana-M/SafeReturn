@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Case Details{% endblock %}
+
+{% block content %}
+<section class="case-detail-page">
+  <article class="case-detail-card">
+    <div class="case-image">
+      <img src="{{ case.photo.url }}" alt="{{ case.name }} photo">
+    </div>
+    <div class="case-detail-info">
+      <h2>{{ case.name }}</h2>
+      <p><strong>Age:</strong> {{ case.age }}</p>
+      <p><strong>Gender:</strong> {{ case.gender }}</p>
+      <p><strong>Last Seen Location:</strong> {{ case.last_seen_location }}</p>
+      <p><strong>Last Seen Date:</strong> {{ case.last_seen_date }}</p>
+      <p><strong>Last Seen Time:</strong> {{ case.last_seen_time }}</p>
+      <p><strong>Description:</strong> {{ case.description }}</p>
+      <p><strong>Reporter:</strong> {{ case.contact_name }}</p>
+      <p><strong>Contact Phone:</strong> {{ case.contact_phone }}</p>
+      <p><strong>Contact Email:</strong> {{ case.contact_email }}</p>
+      <div class="detail-actions">
+        <a href="{% url 'edit_case' case.id %}" class="btn primary">Edit</a>
+        <a href="{% url 'my_cases' %}" class="btn secondary">Back to My Cases</a>
+      </div>
+    </div>
+  </article>
+</section>
+{% endblock %}

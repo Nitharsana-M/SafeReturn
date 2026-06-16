@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}My Cases{% endblock %}
+
+{% load static %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/mycase.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="my-cases-page">
+  <h2>My Submitted Cases</h2>
+
+  {% if cases %}
+    <div class="cases-grid">
+      {% for case in cases %}
+        <article class="case-card">
+          <div class="case-image">
+            <img src="{{ case.photo.url }}" alt="{{ case.name }} photo">
+          </div>
+          <div class="case-details">
+            <h3>{{ case.name }}</h3>
+            <p><strong>Age:</strong> {{ case.age }}</p>
+            <p><strong>Gender:</strong> {{ case.gender }}</p>
+            <p><strong>Last Seen:</strong> {{ case.last_seen_location }}</p>
+            <p><strong>Date:</strong> {{ case.last_seen_date }}</p>
+          </div>
+
+           <div class="action-buttons">
+            <a href="{% url 'edit_case' case.id %}" class="btn primary">Edit</a>
+            <a href="{% url 'heat_map' case.id %}" class="btn success">Heat Map</a>
+            <a href="{% url 'view_case' case.id %}" class="btn secondary">View Case</a>
+            <a href="{% url 'delete_case' case.id %}" class="btn danger">Delete Case</a>
+           </div>
+
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-message">No cases submitted yet.</p>
+  {% endif %}
+</section>
+
+{% endblock %}

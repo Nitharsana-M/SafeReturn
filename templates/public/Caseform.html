@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Register Case{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>{% if edit_mode %}Edit Missing Person Case{% else %}Register Missing Person Case{% endif %}</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Missing Person Name</label>
+            <input type="text" name="name" value="{{ case.name|default:'' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Age</label>
+            <input type="number" name="age" value="{{ case.age|default_if_none:'' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male" {% if case.gender == 'Male' %}selected{% endif %}>Male</option>
+                <option value="Female" {% if case.gender == 'Female' %}selected{% endif %}>Female</option>
+                <option value="Other" {% if case.gender == 'Other' %}selected{% endif %}>Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Last Seen Location</label>
+            <input type="text" name="last_seen_location" value="{{ case.last_seen_location|default:'' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Last Seen Date</label>
+            <input type="date" name="last_seen_date" value="{{ case.last_seen_date|default:'' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Last seen time</label>
+            <input type="time" name="last_seen_time" value="{{ case.last_seen_time|default:'' }}" required>
+        </div>
+
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" rows="4">{{ case.description|default:'' }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Missing Person Photo</label>
+            <input type="file" name="photo" accept="image/*" {% if not edit_mode %}required{% endif %}>
+            {% if edit_mode and case.photo %}
+                <p class="form-note">Current photo: <a href="{{ case.photo.url }}" target="_blank">View</a></p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label>Reporter Name</label>
+            <input type="text" name="contact_name" value="{{ case.contact_name|default:'' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Contact Number</label>
+            <input type="text" name="contact_phone" value="{{ case.contact_phone|default:'' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Contact Email</label>
+            <input type="email" name="contact_email" value="{{ case.contact_email|default:'' }}" required>
+        </div>
+
+        <button type="submit" class="btn-submit">
+            {% if edit_mode %}Save Changes{% else %}🔎 Find The Person{% endif %}
+        </button>
+    </form>
+</div>
+
+{% endblock %}

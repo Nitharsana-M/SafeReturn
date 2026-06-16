@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Case{% endblock %}
+
+{% block content %}
+<div class="form-container">
+  <h2>Delete Case</h2>
+  <p>Are you sure you want to delete the case for <strong>{{ case.name }}</strong>?</p>
+  <form method="POST">
+    {% csrf_token %}
+    <div class="form-group">
+      <button type="submit" class="btn-submit" style="background:#ef4444;">Yes, delete</button>
+      <a href="{% url 'my_cases' %}" class="btn-submit" style="background:#64748b; margin-top:10px; display:inline-block; text-align:center;">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

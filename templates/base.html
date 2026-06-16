@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}SafeReturn{% endblock %}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo"><img src="{% static 'images/SafeReturnLogo.png' %}" alt="SafeReturn Logo"></div>
+    <div class="nav-links">
+      <a href="{% url 'signin' %}">Logout</a>
+      <a href="{% url 'signup' %}">Messages</a>
+      <a href="#">Help</a>
+    </div>
+  </nav>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="section-label">Main</div>
+    <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
+    <a href="{% url 'my_cases' %}">👥 My Cases</a>
+    <a href="{% url 'register' %}">➕ Register Case</a>
+    <a href="/map/">🎯 TRACER AI</a>
+
+    <div class="section-label">Contribute</div>
+    <a href="/sighting/">👁️ Report Sighting</a>
+
+    
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="wrapper">
+    {% block content %}
+    {% endblock %}
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    SafeReturn &copy; 2026 · Helping locate missing persons faster
+  </footer>
+
+</body>
+</html>
+
